@@ -2,13 +2,14 @@ import cv2
 import numpy as np
 import pandas as pd
 import matplotlib
-matplotlib.use("Agg")              # permite salvar gráficos sem abrir janela
+matplotlib.use("Agg")              # permite salvar graficos sem abrir janela
 import matplotlib.pyplot as plt
 from pathlib import Path
+from utils import largura_rgb
 
-# ---------- PARÂMETROS (você pode citar no documento) ----------
-LIMIAR_CONF = 0.5     # keypoints abaixo disso são descartados
-INTERP_MAX = 10       # só preenche buracos de até 10 frames seguidos
+# ---------- PARÂMETROS (voce pode citar no documento) ----------
+LIMIAR_CONF = 0.5     # keypoints abaixo disso sao descartados
+INTERP_MAX = 10       # so preenche buracos de ate 10 frames seguidos
 JANELA = 5            # tamanho da média móvel (em frames)
 
 
@@ -19,7 +20,7 @@ def tratar_video(pasta: Path):
     # Pegamos total de frames e tamanho da imagem a partir do vídeo original
     cap = cv2.VideoCapture(str(video_path))
     total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-    largura = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) // 2   # só a metade RGB
+    largura = largura_rgb(int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), stem)  # só a metade RGB
     altura = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     cap.release()
 

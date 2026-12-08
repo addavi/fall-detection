@@ -63,8 +63,13 @@ print(f"Precisão: {vp / (vp + fp):.2f}" if vp + fp else "Precisão: n/a")
 Path("docs").mkdir(exist_ok=True)
 tabela.to_csv("docs/resultado_regra.csv", index=False)
 
-for nome in ["fall-03-cam0", "fall-04-cam0"]:
-    f = pd.read_csv(f"outputs/{nome}/features.csv", index_col="frame")
-    pico = f["vel_vertical"].idxmax()
-    print(f"\n{nome}: pico de velocidade no frame {pico}")
-    print(f.loc[pico : pico + 40 : 5].round(2))
+tabela["fonte"] = tabela["video"].apply(lambda n: "URFD" if "cam" in n else "próprio")
+
+for fonte, g in tabela.groupby("fonte"):
+    vp = g["resultado"].str.startswith("VP").sum()
+    fn = g["resultado"].str.startswith("FN").sum()
+    fp = g["resultado"].str.startswith("FP").sum()
+    vn = g["resultado"].str.startswith("VN").sum()
+    print(f"\n[{fonte}] VP={vp} FN={fn} FP={fp} VN={vn}")
+    if vp + fn: print(f"  Recall:   {vp / (vp + fn):.2f}")
+    if vp + fp: print(f"  Precisão: {vp / (vp + fp):.2f}")

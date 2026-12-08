@@ -2,6 +2,7 @@ from ultralytics import YOLO
 import cv2
 import csv
 from pathlib import Path
+from utils import largura_rgb, tem_recorte
 
 model = YOLO("yolo11n-pose.pt")  # carrega o modelo uma única vez
 
@@ -17,7 +18,7 @@ def processar_video(video_path: Path):
         return
 
     fps = cap.get(cv2.CAP_PROP_FPS)
-    largura = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) // 2  # só a metade RGB
+    largura = largura_rgb(int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), video_path.stem)  # só a metade RGB
     altura = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     print(f"{video_path.name}: {largura}x{altura} a {fps:.1f} FPS")
 
@@ -34,7 +35,8 @@ def processar_video(video_path: Path):
         ok, frame = cap.read()
         if not ok:
             break
-        frame = frame[:, largura:]                     # recorte: só o RGB
+        if tem_recorte(video_path.stem):
+            frame = frame[:, largura:]   # só o RGB (apenas URFD)                    # recorte: só o RGB
         result = model(frame, verbose=False)[0]
         writer.write(result.plot())
 
@@ -55,4 +57,6 @@ def processar_video(video_path: Path):
 
 # Roda todos os vídeos da pasta data/raw (ordenados por nome)
 for video in sorted(Path("data/raw").glob("*.mp4")):
+    if (Path("outputs") / video.stem / "keypoints.csv").exists():
+        continue
     processar_video(video)

@@ -5,6 +5,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from pathlib import Path
+from utils import largura_rgb
 
 FRAMES_BASE = 10   # primeiros frames usados como "posição inicial" do quadril
 JANELA_VEL = 5     # suavização da velocidade (frames)
@@ -16,7 +17,7 @@ def calcular_features(pasta: Path):
     # Precisamos do FPS e do tamanho da imagem para o cálculo ficar correto
     cap = cv2.VideoCapture(str(Path("data/raw") / f"{stem}.mp4"))
     fps = cap.get(cv2.CAP_PROP_FPS)
-    largura = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) // 2   # só a metade RGB
+    largura = largura_rgb(int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), stem)   # só a metade RGB
     altura = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     cap.release()
 
