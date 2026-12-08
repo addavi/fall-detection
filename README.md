@@ -4,6 +4,17 @@ Projeto de visão computacional que detecta quedas de pessoas usando
 estimativa de pose (YOLO11-Pose) e uma regra baseada em keypoints.
 Trabalho acadêmico em andamento.
 
+## Demonstração
+
+**Queda detectada (fall-08)**
+![fall-08](docs/gifs/fall-08-cam0.gif)
+
+**Deitar na cama, sem alarme na v1 (adl-10)**
+![adl-10](docs/gifs/adl-10-cam0.gif)
+
+**Vídeo próprio (fall-own-01)**
+![fall-own-01](docs/gifs/fall-own-01.gif)
+
 ## Status
 - [x] Etapa 1: Ambiente e repositório
 - [x] Etapa 2: Dataset (URFD, 5 quedas + 5 ADL)
